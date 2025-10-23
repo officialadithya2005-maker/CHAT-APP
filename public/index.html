@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextMe! - Realtime Chat App</title>
+    <script defer src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .chat-image {
+            max-width: 150px;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 5px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img class="logo" src="icon.png" alt="">
+        <h1>TextMe! - <span id="recipient-display">Group Chat</span></h1>
+    </nav> 
+    
+    <div class="main-content">
+        <div class="sidebar">
+            <h2>Active Users</h2>
+            <ul id="active-users-list">
+                </ul>
+        </div>
+
+        <div class="container">
+            </div>
+    </div>
+
+    <div class="send">
+        <form action="#" id="send-container">
+            <button class="btn" type="button" id="file-btn" title="Send File">📎</button>
+            <input type="file" name="fileInp" id="fileInp" style="display: none;">
+
+            <input type="text" name="messageInp" id="messageInp" placeholder="Type a message...">
+            
+            <button class="btn" type="submit">Send</button>
+        </form>
+    </div>
+    
+    <script defer src="js/client.js"></script> 
+</body>
+</html>

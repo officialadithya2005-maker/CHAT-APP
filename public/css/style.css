@@ -1,0 +1,146 @@
+/* General Reset and Body Styling */
+* {
+    /* Use border-box for easier layout and sizing */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Use viewport height for full screen, and a modern, appealing gradient */
+    min-height: 100vh;
+    /* Clean, light blue to deep purple gradient */
+    background-image: linear-gradient(to bottom, #f0f8ff, #4b0082);
+    font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Modern, clean font stack */
+    display: flex; /* Enable Flexbox for layout control */
+    flex-direction: column; /* Stack elements vertically */
+    align-items: center; /* Center content horizontally */
+    padding: 20px 0; /* Add some top/bottom padding */
+}
+
+/* Header/Logo (If you decide to re-add a logo) */
+/* .logo {
+    display: block;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 15px;
+} */
+
+h1 {
+    margin-top: 10px;
+    margin-bottom: 20px; /* Add space below the title */
+    font-size: 2.5rem; /* Use rem for better scaling */
+    color: #ffffff; /* White text for contrast against the background */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Subtle text shadow */
+    font-weight: 500;
+}
+
+/* Chat Container */
+.container {
+    /* Use a maximum width that adapts to screen size */
+    width: 90%;
+    max-width: 900px;
+    border: none; /* Remove the harsh border */
+    border-radius: 15px; /* Softer, rounded corners */
+    background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white background */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Modern, soft shadow */
+    
+    /* Use vh for dynamic height, leaving space for the header and input */
+    height: 65vh; 
+    padding: 20px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    
+    /* Improve scrollbar appearance (optional, vendor-specific) */
+    scrollbar-color: #6a5acd #e0e0e0;
+    scrollbar-width: thin;
+}
+
+/* Styling for the messages within the container */
+.message {
+    /* Use a slightly larger percentage for better readability on different screens */
+    width: fit-content;
+    max-width: 70%; /* Limit the max width to prevent extremely long lines */
+    padding: 10px 15px;
+    margin: 10px 0;
+    border: none; /* Remove harsh message borders */
+    border-radius: 20px; /* Fully rounded/pill-shaped corners */
+    line-height: 1.4;
+    word-wrap: break-word; /* Ensure long words wrap */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); /* Subtle shadow for depth */
+}
+
+/* Message Alignment and Colors */
+.left {
+    float: left;
+    clear: both;
+    /* A neutral, light color for incoming messages */
+    background-color: #e0e0e0; 
+    border-top-left-radius: 5px; /* Less rounded on the corner closest to the container edge */
+}
+
+.right {
+    float: right;
+    clear: both;
+    /* A distinct, pleasant color for your own/outgoing messages */
+    background-color: #6a5acd; /* Medium Slate Blue */
+    color: white;
+    border-top-right-radius: 5px; /* Less rounded on the corner closest to the container edge */
+}
+
+/* Input Area Container */
+#send-container {
+    display: flex; /* Use Flexbox for easy horizontal alignment */
+    /* Aligning the container itself is handled by the body's flex properties */
+    max-width: 900px;
+    width: 90%;
+    /* Remove the default block margin/text-align */
+}
+
+/* Message Input Field */
+#messageInp {
+    /* Take up most of the space */
+    flex-grow: 1; 
+    padding: 10px 15px;
+    border: 2px solid #ccc;
+    border-radius: 20px; /* Match the rounded style */
+    height: 45px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#messageInp:focus {
+    /* Highlight the input when focused */
+    border-color: #6a5acd; 
+    outline: none;
+}
+
+/* Send Button */
+.btn {
+    width: 80px; /* Fixed, reliable width */
+    margin-left: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 20px;
+    height: 45px;
+    background-color: #6a5acd;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background-color: #5544a8; /* Darker shade on hover */
+}
+
+.btn:active {
+    transform: scale(0.98); /* Subtle click effect */
+}
+/* Styling for your message icon (logo) */
+.logo {
+    display: block;
+    margin: 20px auto 10px auto; /* Centers the icon and provides vertical spacing */
+    width: 200px; /* <--- REDUCED ICON SIZE HERE */
+    height: auto; /* Ensures the image doesn't get stretched */
+}
