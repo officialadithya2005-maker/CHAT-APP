@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Collaboration Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>Team Hub</h2>
+        <p>Software Engineering Collaboration</p>
+      </div>
+      <div class="profile-card" id="profile-card">
+        <div class="avatar" id="avatar">U</div>
+        <div>
+          <h3 id="profile-name">Guest</h3>
+          <p id="profile-role">Member</p>
+        </div>
+      </div>
+      <div class="section-title">Channels</div>
+      <ul id="active-users-list"></ul>
+      <div class="section-title">Quick Actions</div>
+      <button class="secondary-btn" id="theme-btn">🌙 Dark Mode</button>
+      <button class="secondary-btn" id="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <h1 id="recipient-display">Group Chat</h1>
+          <p id="typing-status">Ready to collaborate</p>
+        </div>
+        <div class="topbar-actions">
+          <input id="search-input" placeholder="Search messages" />
+          <button class="primary-btn" id="profile-btn">Edit Profile</button>
+        </div>
+      </header>
+
+      <section class="chat-area">
+        <div class="container"></div>
+      </section>
+
+      <section class="composer">
+        <form id="send-container">
+          <button class="icon-btn" type="button" id="file-btn">📎</button>
+          <input type="file" id="fileInp" hidden />
+          <input type="text" id="messageInp" placeholder="Write a message to your team..." />
+          <button class="primary-btn" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="auth-modal">
+    <div class="modal-card">
+      <h2>Welcome to Team Hub</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="register">Register</button>
+      </div>
+      <form id="auth-form">
+        <input type="text" id="register-name" placeholder="Full Name" />
+        <input type="text" id="register-username" placeholder="Username" />
+        <input type="email" id="register-email" placeholder="Email" />
+        <input type="password" id="register-password" placeholder="Password" />
+        <input type="text" id="login-username" placeholder="Username" />
+        <input type="password" id="login-password" placeholder="Password" />
+        <button class="primary-btn" type="submit">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="js/client.js"></script>
+</body>
+</html>
